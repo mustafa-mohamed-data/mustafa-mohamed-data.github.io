@@ -200,13 +200,6 @@ h1 {
 
 .btn-ghost:hover { background: var(--soft); border-color: #cdd3df; }
 
-.btn.is-disabled {
-  color: #a3abb9;
-  border-color: var(--line);
-  background: #fff;
-  cursor: not-allowed;
-}
-
 /* ---------- stats ---------- */
 
 .stats {
