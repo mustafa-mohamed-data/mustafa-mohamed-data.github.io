@@ -131,22 +131,8 @@ h1 {
   font-weight: 800;
 }
 
-.name-ar {
-  margin: 12px 0 0;
-  font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", "Noto Sans Arabic", "Geeza Pro", Arial, sans-serif;
-  font-size: 17px;
-  font-weight: 500;
-  letter-spacing: normal;
-  word-spacing: normal;
-  text-transform: none;
-  color: #6b7280;
-  text-align: center;
-  direction: rtl;
-  unicode-bidi: isolate;
-}
-
 .role {
-  margin: 26px 0 0;
+  margin: 22px 0 0;
   font-size: 19px;
   font-weight: 600;
   color: var(--ink);
@@ -432,8 +418,6 @@ h3 a:hover { color: var(--accent); }
   .avatar { width: 84px; height: 84px; margin-bottom: 24px; }
 
   .avatar span { font-size: 22px; }
-
-  .name-ar { font-size: 16px; }
 
   .role { margin-top: 20px; font-size: 17px; }
 
