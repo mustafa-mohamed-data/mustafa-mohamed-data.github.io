@@ -4,24 +4,133 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mustafa Muhammed — Junior Data / BI Analyst</title>
-<meta name="description" content="Mustafa Muhammed, Junior Data / BI Analyst. SQL Server, Power BI, Python. Data pipelines, warehouses and dashboards.">
+<meta name="description" content="Mustafa Muhammed, Junior Data / BI Analyst in Cairo. SQL Server warehouses, ETL pipelines and Power BI dashboards, with four public data projects.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<main class="page">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">Mustafa Muhammed</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#work">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
 
-  <header class="hero">
+<main id="top">
+
+  <section class="hero wrap">
     <div class="avatar" aria-hidden="true"><span>MM</span></div>
     <h1>Mustafa Muhammed</h1>
     <p class="name-ar" lang="ar" dir="rtl">مصطفى محمد أحمد</p>
     <p class="role">Junior Data / BI Analyst</p>
-    <p class="tagline">I build data pipelines and warehouses, then turn them into dashboards people actually use.</p>
-  </header>
+    <p class="lede">I build SQL Server warehouses and ETL pipelines, then turn them into Power BI dashboards people actually use.</p>
+    <p class="lede">Four public projects so far: retail analytics, Egyptian food prices, the data job market, and a 90,189-player A/B test.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#work">View projects</a>
+      <span class="btn btn-ghost is-disabled" aria-disabled="true" title="CV coming soon">Download CV</span>
+    </div>
+  </section>
 
-  <section class="section" aria-labelledby="skills-heading">
-    <h2 id="skills-heading">Skills</h2>
+  <section class="stats wrap" aria-label="At a glance">
+    <div class="stat">
+      <span class="num">4</span>
+      <span class="label">projects</span>
+    </div>
+    <div class="stat">
+      <span class="num">541,910</span>
+      <span class="label">invoice lines processed</span>
+    </div>
+    <div class="stat">
+      <span class="num">1,664</span>
+      <span class="label">job postings analysed</span>
+    </div>
+    <div class="stat">
+      <span class="num">90,189</span>
+      <span class="label">players in one A/B test</span>
+    </div>
+  </section>
+
+  <section id="work" class="section wrap">
+    <h2>Selected work</h2>
+
+    <div class="cards">
+
+      <article class="card">
+        <a class="card-media" href="https://github.com/mustafa-mohamed-data/retail-analytics-warehouse">
+          <img src="images/retail-analytics-warehouse.png" alt="Executive overview page of the Power BI report built on the retail warehouse" loading="lazy">
+        </a>
+        <div class="card-body">
+          <div class="card-head">
+            <h3><a href="https://github.com/mustafa-mohamed-data/retail-analytics-warehouse">Retail Analytics Warehouse</a></h3>
+            <span class="badge">Public repo</span>
+          </div>
+          <p>A SQL Server warehouse on 541,910 invoice lines from a UK online retailer. Staging to star schema with SCD Type 2 products, incremental loads, and 24 data quality tests that run with the pipeline.</p>
+          <p class="tags">SQL Server · Data warehouse · ETL · 2026</p>
+          <p class="card-link"><a href="https://github.com/mustafa-mohamed-data/retail-analytics-warehouse">View repository</a></p>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="card-media" href="https://github.com/mustafa-mohamed-data/cookie-cats-ab-test">
+          <img src="images/cookie-cats-ab-test.png" alt="Power curve showing the smallest effect the experiment could detect at 80% power" loading="lazy">
+        </a>
+        <div class="card-body">
+          <div class="card-head">
+            <h3><a href="https://github.com/mustafa-mohamed-data/cookie-cats-ab-test">Cookie Cats A/B Test</a></h3>
+            <span class="badge">Public repo</span>
+          </div>
+          <p>Did moving a game's first gate from level 30 to 40 help retention? On 90,189 players it did not: 7-day retention falls 0.82 points (p = 0.0016), and the power analysis says what the test could detect.</p>
+          <p class="tags">Python · Statistics · A/B testing · 2026</p>
+          <p class="card-link"><a href="https://github.com/mustafa-mohamed-data/cookie-cats-ab-test">View repository</a></p>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="card-media" href="https://github.com/mustafa-mohamed-data/egypt-data-jobs-market">
+          <img src="images/egypt-data-jobs-market.png" alt="Bar chart of the most requested skills in Egyptian data job postings" loading="lazy">
+        </a>
+        <div class="card-body">
+          <div class="card-head">
+            <h3><a href="https://github.com/mustafa-mohamed-data/egypt-data-jobs-market">Egypt Data Jobs Market</a></h3>
+            <span class="badge">Public repo</span>
+          </div>
+          <p>A Python pipeline that cleans Egyptian data job postings, extracts the skills each one asks for, and measures demand. Across 1,664 postings, Power BI is requested 10.9 points more often than in the global market.</p>
+          <p class="tags">Python · pandas · ETL · Data analysis · 2026</p>
+          <p class="card-link"><a href="https://github.com/mustafa-mohamed-data/egypt-data-jobs-market">View repository</a></p>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="card-media" href="https://mustafa-mohamed-data.github.io/egypt-food-prices/">
+          <img src="images/egypt-food-prices.png" alt="Interactive dashboard showing the Egyptian food basket index against the official food CPI, 2010 to 2026" loading="lazy">
+        </a>
+        <div class="card-body">
+          <div class="card-head">
+            <h3><a href="https://mustafa-mohamed-data.github.io/egypt-food-prices/">Egypt Food Prices</a></h3>
+            <span class="badge badge-live">Live</span>
+          </div>
+          <p>Sixteen years of Egyptian food prices in SQL Server and Power BI: a basket index chained month by month and checked against the official CPI. The basket is 5.5 times its 2015 level, but in dollars it is still below it.</p>
+          <p class="tags">SQL Server · Power BI · Dashboard · 2026</p>
+          <p class="card-link"><a href="https://mustafa-mohamed-data.github.io/egypt-food-prices/">Open the dashboard</a> <a href="https://github.com/mustafa-mohamed-data/egypt-food-prices">Repository</a></p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="about" class="section wrap">
+    <h2>About</h2>
+    <p class="about-text">I build the warehouse first and the dashboard second, because a chart is only as good as the table under it. I work in SQL Server and T-SQL for the modelling and loading layer, Power BI and DAX for the reporting layer, and Python for the analysis in between. Every project here runs from a clean clone: one command, and the numbers come out the same. I came to data from teaching, so I care about explaining what the numbers mean, not just producing them.</p>
+    <p class="meta">Cairo, Egypt · Arabic / English</p>
+  </section>
+
+  <section id="skills" class="section wrap">
+    <h2>Skills</h2>
     <ul class="chips">
       <li>SQL (SQL Server)</li>
       <li>Power BI (DAX, Power Query)</li>
@@ -32,85 +141,23 @@
     </ul>
   </section>
 
-  <section class="section" aria-labelledby="projects-heading">
-    <h2 id="projects-heading">Selected projects</h2>
-
-    <div class="cards">
-
-      <article class="card">
-        <a class="card-media" href="https://github.com/mustafa-mohamed-data/retail-analytics-warehouse">
-          <img src="images/retail-analytics-warehouse.png" alt="Executive overview page of the Power BI report built on the retail warehouse" loading="lazy">
-        </a>
-        <div class="card-body">
-          <h3>Retail Analytics Warehouse</h3>
-          <p>An end-to-end SQL Server warehouse on 541,910 invoice lines from a UK online retailer. Staging to star schema with SCD Type 2 products, incremental loads, and a table-driven suite of 24 data quality tests that runs with the pipeline.</p>
-          <p class="stack">SQL Server · T-SQL · Star schema · SCD 2 · Data quality</p>
-          <p class="links">
-            <a href="https://github.com/mustafa-mohamed-data/retail-analytics-warehouse">Repository</a>
-          </p>
-        </div>
-      </article>
-
-      <article class="card">
-        <a class="card-media" href="https://github.com/mustafa-mohamed-data/cookie-cats-ab-test">
-          <img src="images/cookie-cats-ab-test.png" alt="Power curve showing the minimum effect size the experiment could detect at 80% power" loading="lazy">
-        </a>
-        <div class="card-body">
-          <h3>Cookie Cats A/B Test</h3>
-          <p>A statistical analysis of a 90,189-player experiment: does moving a mobile game's first gate from level 30 to 40 improve retention? It does not. 7-day retention falls 0.82 points (p = 0.0016), and the power analysis states what the test could and could not detect.</p>
-          <p class="stack">Python · Hypothesis testing · Confidence intervals · Power analysis</p>
-          <p class="links">
-            <a href="https://github.com/mustafa-mohamed-data/cookie-cats-ab-test">Repository</a>
-          </p>
-        </div>
-      </article>
-
-      <article class="card">
-        <a class="card-media" href="https://github.com/mustafa-mohamed-data/egypt-data-jobs-market">
-          <img src="images/egypt-data-jobs-market.png" alt="Bar chart of the most requested skills in Egyptian data job postings" loading="lazy">
-        </a>
-        <div class="card-body">
-          <h3>Egypt Data Jobs Market</h3>
-          <p>A Python ETL pipeline that collects Egyptian data job postings, extracts the skills each one asks for, and measures demand. Across 1,664 postings, Python and SQL appear in about two thirds, and Power BI is requested 10.9 points more often than in the global market.</p>
-          <p class="stack">Python · pandas · Scraping · Skill extraction · Charts</p>
-          <p class="links">
-            <a href="https://github.com/mustafa-mohamed-data/egypt-data-jobs-market">Repository</a>
-          </p>
-        </div>
-      </article>
-
-      <article class="card">
-        <a class="card-media" href="https://mustafa-mohamed-data.github.io/egypt-food-prices/">
-          <img src="images/egypt-food-prices.png" alt="Interactive dashboard showing the Egyptian food basket index against the official food CPI from 2010 to 2026" loading="lazy">
-        </a>
-        <div class="card-body">
-          <h3>Egypt Food Prices</h3>
-          <p>Sixteen years of Egyptian food prices in SQL Server and Power BI: a basket index chained month by month, checked against the official food CPI, and read against the pound. The basket is 5.5 times its 2015 level, but in dollars it is still below it.</p>
-          <p class="stack">SQL Server · T-SQL · Power BI · Dashboard</p>
-          <p class="links">
-            <a href="https://mustafa-mohamed-data.github.io/egypt-food-prices/">Live dashboard</a>
-            <a href="https://github.com/mustafa-mohamed-data/egypt-food-prices">Repository</a>
-          </p>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="contact-heading">
-    <h2 id="contact-heading">Contact</h2>
-    <ul class="contact">
-      <li><a href="https://github.com/mustafa-mohamed-data">GitHub</a></li>
-      <li><a href="https://www.linkedin.com/in/mustafa-mohamed-51151b252/">LinkedIn</a></li>
+  <section id="contact" class="section wrap">
+    <h2>Contact</h2>
+    <p class="contact-lead">Open to junior data and BI roles, and to freelance work. Email is the fastest way to reach me.</p>
+    <ul class="contact-list">
       <li><a href="mailto:ms3387t@gmail.com">ms3387t@gmail.com</a></li>
+      <li><a href="https://github.com/mustafa-mohamed-data">github.com/mustafa-mohamed-data</a></li>
+      <li><a href="https://www.linkedin.com/in/mustafa-mohamed-51151b252/">linkedin.com/in/mustafa-mohamed-51151b252</a></li>
     </ul>
   </section>
 
-  <footer class="footer">
-    <p>Mustafa Muhammed · Cairo, Egypt</p>
-  </footer>
-
 </main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 Mustafa Muhammed</p>
+  </div>
+</footer>
 
 </body>
 </html>
