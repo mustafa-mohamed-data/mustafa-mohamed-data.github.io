@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cookie Cats A/B Test — Mustafa Muhammed</title>
+<meta name="description" content="A frequentist analysis of a real mobile-game experiment: 90,189 players, two arms, one product decision. Moving the first gate from level 30 to 40 cost 7-day retention.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="../index.html">Mustafa Muhammed</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="case container">
+
+  <header class="title-block">
+    <p class="label">Case study · Experiment analysis · Python</p>
+    <h1 class="title-block__title display">Cookie Cats A/B Test</h1>
+    <p class="title-block__summary">A complete frequentist analysis of a real mobile-game experiment: 90,189 players, two arms, one product decision. The question was whether moving the first progression gate from level 30 to level 40 improves retention.</p>
+    <ul class="meta-pills">
+      <li class="meta-pill">Python · scipy · statsmodels</li>
+      <li class="meta-pill">2026</li>
+      <li class="meta-pill meta-pill--live"><span class="meta-pill__dot" aria-hidden="true"></span>Public repo on GitHub</li>
+    </ul>
+  </header>
+
+  <section class="glance" aria-labelledby="glance-title">
+    <h2 class="glance__title display" id="glance-title">At a glance</h2>
+    <dl class="glance__grid">
+      <div class="glance__card">
+        <dt class="label">The question</dt>
+        <dd>Tactile Entertainment randomised Cookie Cats installs 1:1 to see the first progression gate at level 30 (control) or level 40 (treatment). Does the later gate improve retention, and by how much?</dd>
+      </div>
+      <div class="glance__card">
+        <dt class="label">What I did</dt>
+        <dd>Design checks before any test (sample-ratio mismatch, and a power analysis stated in percentage points), then a two-proportion z-test with a Newcombe interval and a bootstrap cross-check, a Mann-Whitney test for the skewed engagement metric, and Holm and Benjamini-Hochberg correction across five segment tests.</dd>
+      </div>
+      <div class="glance__card glance__card--result">
+        <dt class="label">The result</dt>
+        <dd>7-day retention falls 0.82 points, 19.02% to 18.20% (95% CI −1.33 to −0.31 pp, p = 0.0016), and 1-day retention shows no compensating gain. Keep the gate at level 30.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <div class="case__hero">
+    <img src="../images/cookie-cats-ab-test.png" alt="Power curve showing the smallest effect the experiment could detect at 80% power" width="943" height="585">
+  </div>
+
+  <div class="prose">
+
+    <h2>The headline results</h2>
+    <table>
+      <thead>
+        <tr><th>Metric</th><th>gate_30</th><th>gate_40</th><th>Difference</th><th>95% CI</th><th>p</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1-day retention</td><td class="num">44.82%</td><td class="num">44.23%</td><td class="num">−0.59 pp</td><td class="num">[−1.24, +0.06]</td><td class="num">0.074</td></tr>
+        <tr><td>7-day retention</td><td class="num">19.02%</td><td class="num">18.20%</td><td class="num"><strong>−0.82 pp</strong></td><td class="num"><strong>[−1.33, −0.31]</strong></td><td class="num"><strong>0.0016</strong></td></tr>
+        <tr><td>Rounds played, mean</td><td class="num">52.46</td><td class="num">51.30</td><td class="num">−1.16</td><td class="num">[−4.08, +1.00] bootstrap</td><td class="num">0.050</td></tr>
+        <tr><td>Rounds played, median</td><td class="num">17</td><td class="num">16</td><td class="num">−1</td><td class="num">—</td><td class="num">—</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Checks before the test</h2>
+    <p>The split was assumed 50/50 and came out 44,700 against 45,489. That is chi-square = 6.90, p = 0.0086. Industry practice treats p &lt; 0.001 as a genuine sample-ratio mismatch, so this is reported as a mild imbalance rather than a defect: at this sample size a 1.8% difference in arm sizes produces that p-value with no problem in the assignment.</p>
+    <p>The power analysis is solved in Cohen's h for the achieved sample size and inverted analytically into percentage points, so the answer is in business units. At 80% power the experiment could detect 0.93 pp on 1-day retention and 0.74 pp on 7-day retention. A 1 pp lift in 7-day retention would have needed about 24,658 users per arm; the test had 44,700 and 45,489, which is enough for 0.74 pp and no smaller. That distinction matters: a non-significant result on a smaller effect means the test could not see it, not that there is no effect.</p>
+
+    <h2>The engagement metric</h2>
+    <p>Rounds played is a count dominated by a few heavy users: skewness 163.7 in control and 6.0 in treatment, excess kurtosis 31,685 and 63, and a Shapiro-Wilk p around 1e-81. Normality fails by a wide margin, so the t-test is reported for completeness but the inference rests on the Mann-Whitney U test (rank-biserial −0.0075, p = 0.0502) and a 10,000-draw bootstrap of the difference in means (−1.16 rounds, 95% CI [−4.08, +1.00]).</p>
+    <p>One user played 49,854 rounds, about 100 times the 99th percentile. Removing that single user moves the mean difference from −1.16 to −0.04 rounds and the Welch p-value from 0.376 to 0.949. One user, and the "gap" disappears, which is exactly why the primary engagement inference is rank-based.</p>
+
+    <h2>Segments, and what they are not</h2>
+    <p>7-day retention inside engagement bands, with Holm and Benjamini-Hochberg correction across the five tests:</p>
+    <table>
+      <thead>
+        <tr><th>Segment</th><th>n</th><th>gate_30</th><th>gate_40</th><th>Difference</th><th>Holm p</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>0 rounds</td><td class="num">3,994</td><td class="num">0.83%</td><td class="num">0.63%</td><td class="num">−0.19 pp</td><td class="num">1.000</td></tr>
+        <tr><td>1–5</td><td class="num">20,723</td><td class="num">1.29%</td><td class="num">1.44%</td><td class="num">+0.15 pp</td><td class="num">1.000</td></tr>
+        <tr><td>6–16</td><td class="num">20,397</td><td class="num">4.17%</td><td class="num">4.09%</td><td class="num">−0.08 pp</td><td class="num">1.000</td></tr>
+        <tr><td>17–51</td><td class="num">22,622</td><td class="num">14.77%</td><td class="num">13.22%</td><td class="num">−1.55 pp</td><td class="num">0.0031</td></tr>
+        <tr><td>52+</td><td class="num">22,453</td><td class="num">56.75%</td><td class="num">54.25%</td><td class="num">−2.50 pp</td><td class="num">0.0008</td></tr>
+      </tbody>
+    </table>
+    <p>Two of the five survive both corrections, and both are the high-engagement bands. Read with care: the bands are defined by a post-assignment variable, so this describes where the shortfall appears, not a causal subgroup effect.</p>
+
+    <h2>The decision</h2>
+    <p>Do not move the gate to level 40. Three reasons, in order of weight:</p>
+    <ol>
+      <li>7-day retention, the closest available proxy for long-term value, is 0.82 pp lower and the interval excludes zero. The sign holds across the z-test, the chi-square, the bootstrap interval and both sensitivity checks.</li>
+      <li>1-day retention shows no compensating gain (−0.59 pp, p = 0.074).</li>
+      <li>Engagement shows no compensating gain: the bootstrap interval on the mean difference contains zero and the rank effect is negligible.</li>
+    </ol>
+    <p>What would change the call: a pre-registered test powered for a 0.74 pp effect that shows a 7-day gain, or a monetisation argument strong enough to outweigh a 4.3% relative drop in 7-day retention.</p>
+
+    <h2>Limitations</h2>
+    <ul>
+      <li>One game, one experiment window, no device, country or revenue dimension, so the retention effect cannot be converted into money here.</li>
+      <li>No pre-period covariates, so variance reduction with CUPED is not possible; the comparison relies entirely on randomisation.</li>
+      <li>Segment results are descriptive, because the split variable is post-treatment.</li>
+      <li>Retention is a binary snapshot, not a survival curve.</li>
+      <li>Post-hoc power (0.43 and 0.88 here) is reported as context only: it is a restatement of the observed effect, not evidence.</li>
+    </ul>
+
+    <h2>Reproducible by design</h2>
+    <p>The raw file is committed, so the pipeline runs from a clean clone. Every number in the report is produced by <code>python -m src.run_analysis</code> and the written report is rendered from <code>reports/results.json</code>, so the prose cannot drift from the code. The bootstrap seed is 42 with 10,000 resamples; the statistical work uses scipy and statsmodels only.</p>
+
+  </div>
+
+  <div class="cta-row">
+    <a class="button button--primary" href="https://github.com/mustafa-mohamed-data/cookie-cats-ab-test">Read the code on GitHub</a>
+    <a class="button button--secondary" href="../index.html#work">All selected work</a>
+  </div>
+
+  <nav class="case-nav" aria-label="More projects">
+    <a href="retail-analytics-warehouse.html">← Previous: Retail Analytics Warehouse</a>
+    <a href="egypt-data-jobs-market.html">Next: Egypt Data Jobs Market →</a>
+  </nav>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <p>© 2026 Mustafa Muhammed</p>
+    <nav aria-label="Elsewhere">
+      <a href="mailto:ms3387t@gmail.com">Email</a>
+      <a href="https://github.com/mustafa-mohamed-data">GitHub</a>
+      <a href="https://www.linkedin.com/in/mustafa-mohamed-51151b252/">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Egypt Data Jobs Market — Mustafa Muhammed</title>
+<meta name="description" content="A Python pipeline that cleans Egyptian data job postings, extracts the skills each one asks for, and measures demand across 1,664 postings.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="../index.html">Mustafa Muhammed</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="case container">
+
+  <header class="title-block">
+    <p class="label">Case study · Data pipeline · Python</p>
+    <h1 class="title-block__title display">Egypt Data Jobs Market</h1>
+    <p class="title-block__summary">A Python pipeline that collects data and analytics job postings for Egypt, cleans them into an analysis-ready table, extracts the skills each posting asks for, and answers one question: what does the Egyptian market actually want from a data person?</p>
+    <ul class="meta-pills">
+      <li class="meta-pill">Python · pandas</li>
+      <li class="meta-pill">2026</li>
+      <li class="meta-pill meta-pill--live"><span class="meta-pill__dot" aria-hidden="true"></span>Public repo on GitHub</li>
+    </ul>
+  </header>
+
+  <section class="glance" aria-labelledby="glance-title">
+    <h2 class="glance__title display" id="glance-title">At a glance</h2>
+    <dl class="glance__grid">
+      <div class="glance__card">
+        <dt class="label">The question</dt>
+        <dd>What does the Egyptian market actually ask for from a data person? The analysis covers 1,664 data and analytics postings, and holds the Egypt-versus-global comparison inside a single role family so the gap is not just a different role mix.</dd>
+      </div>
+      <div class="glance__card">
+        <dt class="label">What I built</dt>
+        <dd>Two collection paths and one analysis: polite, robots-aware scrapers for Wuzzuf and Bayt, and a fallback to an open 2023 dataset filtered to Egypt. Then a 70-entry skill dictionary, ordered role-family rules, de-duplication, analysis and charts, all from one command.</dd>
+      </div>
+      <div class="glance__card glance__card--result">
+        <dt class="label">The result</dt>
+        <dd>Python 68.0% and SQL 65.3% of postings. Data Engineer is the biggest role family at 35.3%. Inside Data Analyst roles, Egypt over-indexes on Power BI by 10.9 points and Python by 8.9 points against the global market.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <div class="case__hero">
+    <img src="../images/egypt-data-jobs-market.png" alt="Bar chart of the most requested skills in Egyptian data job postings" width="1110" height="765">
+  </div>
+
+  <div class="prose">
+
+    <h2>What the market asks for</h2>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Finding</th><th>Number</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Python and SQL are effectively mandatory</td><td class="num">68.0% and 65.3%</td></tr>
+        <tr><td>2</td><td>The market is engineering-heavy, not dashboard-heavy: Data Engineer 35.3%, Data Scientist 28.9%, Data Analyst 27.5%, BI Analyst 6.4%</td><td class="num">35.3%</td></tr>
+        <tr><td>3</td><td>The junior-friendly core stack is Python, SQL and one BI tool: Python 67.7%, SQL 61.4%, Tableau 28.0%, Excel 24.3%, Power BI 23.1% in non-senior postings</td><td class="num">67.7%</td></tr>
+        <tr><td>4</td><td>Egypt over-indexes on Power BI and Python inside Data Analyst roles, against the global market for the same role</td><td class="num">+10.9 pp, +8.9 pp</td></tr>
+        <tr><td>5</td><td>Hiring is concentrated in Cairo and in a few large employers: Cairo 723 postings; Vodafone 59, IBM 24, Henkel 23</td><td class="num">723</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Collection, and what actually happened</h2>
+    <p>The scrapers were written to be polite and are included in the repository. <code>robots.txt</code> is fetched first and every URL is checked before it is requested; requests are spaced by four seconds plus jitter, retried with exponential backoff, and identify the crawler honestly in the User-Agent. A block is never worked around: HTTP 401, 403, 429 or 503, or a Cloudflare or captcha interstitial, raises a <code>BlockedError</code>, which is written to the collection log and ends that source.</p>
+    <p>On the collection date both boards refused automated access. Wuzzuf served a permissive <code>robots.txt</code>, but its search request returned HTTP 403 behind a Cloudflare interstitial. Bayt's <code>robots.txt</code> itself returned 403, so crawl permission could not be verified and no page was requested at all. The log is committed.</p>
+    <p>Because of that, the analysis runs on a public dataset fallback: <code>lukebarousse/data_jobs</code> on Hugging Face, 785,741 postings collected in 2023 under Apache-2.0, filtered to Egypt. That gives 2,932 Egypt postings, of which 1,664 are data and analytics roles after the scope filter. The same cleaner and the same skill dictionary handle both paths, so swapping the input source changes nothing downstream.</p>
+
+    <h2>Method notes</h2>
+    <p><strong>Skill extraction.</strong> The text is scanned with a 70-entry dictionary of regex aliases, so T-SQL, tsql and ansi sql all normalise to SQL, and power bi and pbi normalise to Power BI. The dataset ships lower-case skill tags, which go through the same canonical labels, so a live description and a dataset tag produce the same output. Unit tests cover the dictionary, role classification and experience parsing.</p>
+    <p><strong>Role families.</strong> Titles map to five families with ordered regex rules, from Analytics Engineer through to Data Analyst. Everything else, such as software engineer, cloud engineer or business analyst, is dropped, so the market numbers are about data roles only.</p>
+    <p><strong>Denominators.</strong> Skill shares are computed over postings that list at least one recognised skill, 1,278 of the 1,664, not over all postings. Every table in the report states that.</p>
+    <p><strong>Egypt versus global.</strong> Comparing raw shares across markets would mostly measure a different role mix, so the comparison is held inside a single role family: Data Analyst, 315 Egypt postings against 26,813 global postings from the same dataset, every fifth posting sampled, reported as a percentage-point gap.</p>
+    <p><strong>De-duplication.</strong> Postings are de-duplicated on title, company and posted date, which removed 6 duplicates.</p>
+
+    <h2>Limitations</h2>
+    <ul>
+      <li>The dataset is a 2023 snapshot, not today's market. The scrapers exist so the same analysis can be re-run on fresh data; they were blocked on the collection date.</li>
+      <li>Skills are pre-tagged in the dataset, so the analysis inherits its extraction. The dictionary normalises and groups them; it does not re-read full descriptions here.</li>
+      <li>Salary is unusable: only 20 of 2,932 Egypt postings carry a salary figure, so no pay analysis is reported.</li>
+      <li>Seniority comes from the title, not from years of experience.</li>
+      <li>Company type is a heuristic based on the company name, and is kept out of the headline findings.</li>
+      <li>The country field includes remote postings listed for Egypt; only 6.6% of postings advertise remote work.</li>
+      <li>No live Egyptian board data is included, and nothing here was obtained by circumventing a block.</li>
+    </ul>
+
+    <h2>Reproducible by design</h2>
+    <p><code>python run_pipeline.py</code> collects, cleans and analyses in one command, with flags to reuse the cached dataset or to try the live scrapers first. Everything is deterministic: the Egypt extract, the global baseline and every number in the report are regenerated from the cached dataset. The tests run with <code>pytest</code>.</p>
+
+  </div>
+
+  <div class="cta-row">
+    <a class="button button--primary" href="https://github.com/mustafa-mohamed-data/egypt-data-jobs-market">Read the code on GitHub</a>
+    <a class="button button--secondary" href="../index.html#work">All selected work</a>
+  </div>
+
+  <nav class="case-nav" aria-label="More projects">
+    <a href="cookie-cats-ab-test.html">← Previous: Cookie Cats A/B Test</a>
+    <a href="egypt-food-prices.html">Next: Egypt Food Prices →</a>
+  </nav>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <p>© 2026 Mustafa Muhammed</p>
+    <nav aria-label="Elsewhere">
+      <a href="mailto:ms3387t@gmail.com">Email</a>
+      <a href="https://github.com/mustafa-mohamed-data">GitHub</a>
+      <a href="https://www.linkedin.com/in/mustafa-mohamed-51151b252/">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

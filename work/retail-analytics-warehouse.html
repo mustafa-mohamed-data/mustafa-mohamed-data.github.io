@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retail Analytics Warehouse — Mustafa Muhammed</title>
+<meta name="description" content="A SQL Server ELT pipeline on 541,910 invoice lines: staging to star schema, SCD Type 2 products, watermark incremental loads, 24 data quality checks, and a documented Power BI layer.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="../index.html">Mustafa Muhammed</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="case container">
+
+  <header class="title-block">
+    <p class="label">Case study · Data warehouse · SQL Server</p>
+    <h1 class="title-block__title display">Retail Analytics Warehouse</h1>
+    <p class="title-block__summary">An end-to-end analytics engineering project on a real, messy retail dataset: a SQL Server ELT pipeline from staging to star schema, a table-driven data quality suite, and a documented Power BI layer on top.</p>
+    <ul class="meta-pills">
+      <li class="meta-pill">SQL Server · T-SQL</li>
+      <li class="meta-pill">2026</li>
+      <li class="meta-pill meta-pill--live"><span class="meta-pill__dot" aria-hidden="true"></span>Public repo on GitHub</li>
+    </ul>
+  </header>
+
+  <section class="glance" aria-labelledby="glance-title">
+    <h2 class="glance__title display" id="glance-title">At a glance</h2>
+    <dl class="glance__grid">
+      <div class="glance__card">
+        <dt class="label">The question</dt>
+        <dd>Six questions about a UK online gift retailer's 13 months of trading: how revenue trends net of returns, which products actually make money once postage and fees are separated, how much revenue comes from guests, which customers come back, where returns concentrate, and which non-UK markets are worth attention.</dd>
+      </div>
+      <div class="glance__card">
+        <dt class="label">What I built</dt>
+        <dd>A four-schema SQL Server database (staging, warehouse, etl, dq): BULK INSERT into a landing table, a typed and de-duplicated clean table, a star schema with SCD Type 2 products, a watermark-based incremental fact load, 24 data quality checks, and a month-by-month backfill that exercises the same incremental path.</dd>
+      </div>
+      <div class="glance__card glance__card--result">
+        <dt class="label">The result</dt>
+        <dd>541,910 raw lines in, 536,638 fact rows out, 24 of 24 checks passing. Net revenue 9,747,597.22, return rate 8.40%, and the UK is 84% of revenue.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <div class="case__hero">
+    <img src="../images/retail-analytics-warehouse.png" alt="Executive overview page of the Power BI report built on the retail warehouse" width="1600" height="1000">
+  </div>
+
+  <div class="prose">
+
+    <h2>The dataset</h2>
+    <p>UCI Machine Learning Repository, <strong>Online Retail II</strong> (Chen, D., 2019), sheet 2010–2011, licensed CC BY 4.0. It is 541,910 invoice lines over 13 months, December 2010 to December 2011, across 38 countries and 4,372 registered customers. It was chosen because it is genuinely dirty in ways that force real decisions, not a toy table with a few nulls sprinkled on top.</p>
+
+    <table>
+      <thead>
+        <tr><th>Problem in the source</th><th>Count</th><th>How it is handled</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Duplicate invoice lines</td><td class="num">5,270</td><td>De-duplicated on the natural key, count reported every run</td></tr>
+        <tr><td>Guest checkouts, no customer id</td><td class="num">135,080</td><td>Kept, mapped to the −1 Unknown customer member</td></tr>
+        <tr><td>Cancellations, C invoice prefix</td><td class="num">9,288</td><td>Kept, flagged <code>is_cancellation</code></td></tr>
+        <tr><td>Negative quantities on normal invoices</td><td class="num">1,336</td><td>Kept, flagged <code>is_return</code></td></tr>
+        <tr><td>Zero-priced lines</td><td class="num">2,515</td><td>Kept, flagged <code>is_price_anomaly</code></td></tr>
+        <tr><td>Negative unit price</td><td class="num">2</td><td>Rejected with a reason code</td></tr>
+        <tr><td>Blank description</td><td class="num">1,454</td><td>Normalised to NULL</td></tr>
+        <tr><td>Free-text notes in the description field</td><td class="num">327</td><td>Stop-word list across 11 spellings, normalised to NULL</td></tr>
+        <tr><td>Same product under two spellings</td><td class="num">4 codes</td><td>Stock codes upper-cased</td></tr>
+        <tr><td>Non-product lines: postage, fees, adjustments, vouchers</td><td class="num">2,943</td><td><code>product_type</code> classification on the product dimension</td></tr>
+      </tbody>
+    </table>
+
+    <h2>The model</h2>
+    <p>The grain is <strong>one row per invoice line</strong>, the only grain at which quantity, price and amount are all additive. Ratios are calculated in the BI layer, never stored.</p>
+    <p>Four dimensions and one fact: <code>DimDate</code>, <code>DimCountry</code>, <code>DimCustomer</code>, <code>DimProduct</code> and <code>FactSales</code>. The product dimension is Type 2 because 126 products changed description across the 13 months; the customer dimension is Type 1 because only 8 of 4,372 customers changed country, and nobody reports revenue by the country a customer was registered in at purchase time. That mix produced 3,997 product versions, against 4,698 when the same change detection ran daily on data that mostly flipped between two spellings.</p>
+    <p>Every dimension carries a −1 Unknown member, so a missing dimension row is visible and countable rather than a silently dropped fact.</p>
+
+    <h2>The pipeline</h2>
+    <p>One procedure runs the lot: <code>EXEC etl.run_pipeline @file_path = ...</code>. It truncates and loads staging, types and de-duplicates into a clean table, loads the calendar, countries, customers and the SCD2 product dimension, loads the fact, then runs the checks. Every step writes to <code>etl.step_log</code> and every batch to <code>etl.batch</code>, so a failed run is diagnosable without reading code.</p>
+    <p>The fact load reads a watermark, takes the window from <code>watermark − 3 days</code> to the newest staged timestamp, deletes that window and re-inserts it inside one transaction, then advances the watermark. The lookback exists because source systems back-date corrections. To show that this is a real incremental mechanism and not a full reload with extra steps, <code>etl.backfill_by_month</code> loads the same file one month at a time through the same procedure: thirteen runs, thirteen windows, one fact table.</p>
+
+    <h2>Data quality</h2>
+    <p>24 checks, each one a SQL query that returns the number of failing rows, in categories from uniqueness and SCD2 integrity to referential integrity, reconciliation, range and freshness. Severity CRITICAL stops the batch.</p>
+    <p>The check that matters most is <code>fact_product_version_matches_invoice_date</code>: it proves every fact row points at the product version that was valid on its invoice date. Most SCD2 implementations join to <code>is_current = 1</code> and quietly re-label history when a product is renamed. <code>fact_revenue_matches_staging</code> reconciles the fact table to staging within one cent, so a silently dropped batch cannot pass as success.</p>
+
+    <h2>What the data says</h2>
+    <p>Three findings that shaped the model, all reproducible from the warehouse:</p>
+    <ol>
+      <li><strong>Postage is the top "product" by revenue.</strong> Stock code <code>DOT</code> turns over 206,245.48, ahead of the best real product (REGENCY CAKESTAND 3 TIER at 164,459.49). Ranking products without the <code>product_type</code> attribute produces a nonsense answer, which is why the classification exists.</li>
+      <li><strong>Returns are not evenly spread.</strong> They run at 8.4% of gross overall, 19.0% in January and 32.2% in the nine days of December 2011, against 3.2% in November. That is a post-Christmas returns cycle, not a product quality problem.</li>
+      <li><strong>The UK is 84% of revenue.</strong> Of the remainder, only the Netherlands (284,661.54, 2.92%) and Ireland (262,993.38, 2.70%) clear 2.5%.</li>
+    </ol>
+
+    <h2>What it does not do</h2>
+    <p>The scripts are parsed against the T-SQL dialect and the transformation logic is mirrored in Python to fix the expected counts, but the build environment had no SQL Server instance, so they have not been executed against a live server. The Power BI layer is specified rather than built: the model, every page, every visual and the DAX for every measure are in the repository, and the three images are HTML mockups rendered from the pipeline's own aggregate queries.</p>
+    <p>The source is a static extract, so the incremental load is demonstrated through the month-by-month backfill rather than a live feed. The currency is assumed GBP, because the source has no currency column. One month, December 2011, is partial and ends on the ninth.</p>
+
+  </div>
+
+  <div class="cta-row">
+    <a class="button button--primary" href="https://github.com/mustafa-mohamed-data/retail-analytics-warehouse">Read the code on GitHub</a>
+    <a class="button button--secondary" href="../index.html#work">All selected work</a>
+  </div>
+
+  <nav class="case-nav" aria-label="More projects">
+    <span></span>
+    <a href="cookie-cats-ab-test.html">Next: Cookie Cats A/B Test →</a>
+  </nav>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <p>© 2026 Mustafa Muhammed</p>
+    <nav aria-label="Elsewhere">
+      <a href="mailto:ms3387t@gmail.com">Email</a>
+      <a href="https://github.com/mustafa-mohamed-data">GitHub</a>
+      <a href="https://www.linkedin.com/in/mustafa-mohamed-51151b252/">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

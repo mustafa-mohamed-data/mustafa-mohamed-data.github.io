@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Egypt Food Prices — Mustafa Muhammed</title>
+<meta name="description" content="Sixteen years of Egyptian food prices in SQL Server and Power BI: a basket index chained month by month and checked against the official food CPI.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="../index.html">Mustafa Muhammed</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="case container">
+
+  <header class="title-block">
+    <p class="label">Case study · SQL Server · Power BI</p>
+    <h1 class="title-block__title display">Egypt Food Prices</h1>
+    <p class="title-block__summary">Sixteen years of Egyptian food prices in SQL Server and Power BI: how far prices moved, when each jump happened, which items drove it, and how much of the devaluation reached the shelf.</p>
+    <ul class="meta-pills">
+      <li class="meta-pill">SQL Server · T-SQL · Power BI</li>
+      <li class="meta-pill">2026</li>
+      <li class="meta-pill meta-pill--live"><span class="meta-pill__dot" aria-hidden="true"></span><a href="https://mustafa-mohamed-data.github.io/egypt-food-prices/">Live dashboard</a></li>
+    </ul>
+  </header>
+
+  <section class="glance" aria-labelledby="glance-title">
+    <h2 class="glance__title display" id="glance-title">At a glance</h2>
+    <dl class="glance__grid">
+      <div class="glance__card">
+        <dt class="label">The question</dt>
+        <dd>How far did a basic food basket move between 2010 and 2026, and how does that compare with the official food CPI? When did the jumps happen and which items drove each one? Did the devaluation pass straight through to the shelf, or did some items absorb it?</dd>
+      </div>
+      <div class="glance__card">
+        <dt class="label">What I built</dt>
+        <dd>One idempotent T-SQL script in four layers: staging tables that match the CSV headers exactly, a calendar spine built with a recursive CTE, unit-normalised facts, and seven marts. Plus an interactive dashboard that runs from a single HTML file with no server and no libraries.</dd>
+      </div>
+      <div class="glance__card glance__card--result">
+        <dt class="label">The result</dt>
+        <dd>The basket index is 554.6 in October 2026 (2015 average = 100), 5.5 times its 2015 level, against a food CPI of 617.8. Peak year-on-year change was +81.4% in February 2023. Priced in dollars, the same basket ends at 85, below its 2015 level.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <div class="case__hero">
+    <img src="../images/egypt-food-prices.png" alt="Interactive dashboard showing the Egyptian food basket index against the official food CPI, 2010 to 2026" width="1400" height="1000">
+  </div>
+
+  <div class="prose">
+
+    <h2>The data</h2>
+    <p>Four public files, monthly, all covering the same window, pulled on 20 December 2026 and committed as downloaded so the load can be repeated exactly.</p>
+    <table>
+      <thead>
+        <tr><th>File</th><th>Rows</th><th>What it is</th><th>Source</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>wfp_food_prices_egy.csv</td><td class="num">3,720</td><td>Monthly retail prices, 40 commodity labels, 6 units, 2 market labels</td><td>WFP Egypt Food Prices, HDX</td></tr>
+        <tr><td>wfp_markets_egy.csv</td><td class="num">80</td><td>Market list and coordinates</td><td>Same HDX dataset</td></tr>
+        <tr><td>faostat_food_cpi_egy.csv</td><td class="num">943</td><td>Egypt food consumer price index, monthly, 2015 = 100</td><td>FAOSTAT, HDX</td></tr>
+        <tr><td>faostat_egp_usd_egy.csv</td><td class="num">672</td><td>EGP per USD, monthly average</td><td>Same HDX dataset</td></tr>
+      </tbody>
+    </table>
+    <p>Both sources are published through the Humanitarian Data Exchange under CC BY-IGO. The analysis code is MIT licensed.</p>
+
+    <h2>How it is built</h2>
+    <p>The script is <code>sql/egypt_food_prices.sql</code>. It runs top to bottom in one go and is idempotent: every table and view is dropped and rebuilt, so a second run gives the same result.</p>
+    <ol>
+      <li><strong>Database and schemas:</strong> <code>EgyptFoodPrices</code> with stg, dim, fact and mart.</li>
+      <li><strong>Staging:</strong> four tables whose columns match the CSV headers exactly, every column nvarchar. Nothing is cast at load time, so a bad value shows up later instead of disappearing.</li>
+      <li><strong>Dimensions:</strong> a calendar spine built by a recursive CTE covering every month from August 2010 to October 2026, so months with no data still exist and gaps stay visible. An item alias table maps the 40 raw labels to canonical names, one row per raw label with the evidence for the merge.</li>
+      <li><strong>Facts:</strong> a typed, unit-normalised staging copy, one row per item per month after the market de-dupe, plus the FX and CPI series.</li>
+      <li><strong>Marts:</strong> seven views covering the basket index, inflation, item change, pass-through, seasonality, coverage and the KPI row.</li>
+      <li><strong>Checks:</strong> the last section prints the KPI row and the top movers next to the values they should match.</li>
+    </ol>
+    <p>The outlier test uses LAG and LEAD over each item's series, the market de-dupe uses ROW_NUMBER, the index uses EXP(SUM(LOG(...))) to chain monthly geometric means, and the year-on-year series uses LAG of twelve months.</p>
+
+    <h2>Cleaning decisions</h2>
+    <ol>
+      <li><strong>Two market labels, one series.</strong> Where "National Average" and "Cairo (national average)" both exist for the same item and month the values are identical, so the Cairo row is a duplicate: 132 such rows are dropped. Cairo is kept only where national has nothing, which is 980 item-months.</li>
+      <li><strong>Units normalised to the kilogram.</strong> Oils published per 800 g are multiplied by 1.25; anything sold per 8 pieces is divided by 8 and kept as a piece price.</li>
+      <li><strong>Renamed labels merged.</strong> Four labels that look like different products report identical prices for 22 overlapping months, which is not something two different products do.</li>
+      <li><strong>Outliers flagged, not deleted.</strong> Two narrow rules: a month more than 20% away from the average of its two neighbours that is fully reversed the next month, and an unconfirmed jump above 40% in the final month of a series. Fresh produce is exempt, because tomatoes really do swing that far. Nine observations are flagged across the whole 16 years, left out of the index and shown on the dashboard.</li>
+      <li><strong>No imputation.</strong> Two months have no collection at all, March 2015 and May 2016. They stay empty. The index carries the previous value forward and the movement in those two months counts as zero: the series does not break and no price is invented, but those months are a known, stated loss.</li>
+      <li><strong>The CPI series is not adjusted.</strong> It is compared as published, with no rebasing.</li>
+    </ol>
+
+    <h2>What the data says</h2>
+    <ol>
+      <li><strong>The basket is 5.5 times its 2015 level; the official food CPI is about 6.2 times.</strong> Two independent series, built from different collections, land in the same place. That is the strongest check in the project.</li>
+      <li><strong>There were two waves.</strong> From 2011 to 2021 the basket tracked the currency and world food prices with a slow drift. Then it broke: +68.8% through 2022, +49.7% through 2023, peaking at +81.4% year-on-year in February 2023.</li>
+      <li><strong>The items that moved most are the imported or administratively priced ones.</strong> Pasta 7.29x, sugar 7.14x, rice 6.64x, wheat flour 5.98x, dry beans 5.89x. Eggs 4.67x and chicken 4.10x, which are domestic, moved least among the staples.</li>
+      <li><strong>Pass-through was close to complete for the import bill and partial for local produce.</strong> Sugar 1.13, eggs 0.98, tilapia 0.92, rice 0.89, pasta 0.86, lentils 0.81, chicken 0.79, wheat flour 0.68, milk 0.68, cotton seed oil 0.65, cucumbers 0.60, dry beans 0.47, tomatoes 0.46. The currency moved 222.5% over the window.</li>
+      <li><strong>Fresh produce moves about 25% a year on season, and that is not inflation.</strong> Tomatoes swing roughly a quarter above and below their own annual average depending on the month.</li>
+      <li><strong>In dollars, food got cheaper.</strong> The same basket, divided by the monthly exchange rate and rebased to 2015, ends at 85. Its dollar peak was 141 in February 2024.</li>
+    </ol>
+
+    <h2>What this does not show</h2>
+    <ul>
+      <li>The basket weights are equal, not from a household survey. A real consumption basket leans on bread and oils far more than on lentils, and would show a different number.</li>
+      <li>The prices are retail prices from WFP collection points, mostly Cairo and the national average. Rural Upper Egypt is not the same market.</li>
+      <li>The series is monthly averages, so it cannot date a single day's price change: the link between a devaluation in a given week and a shelf price is a monthly association, not a causal estimate.</li>
+      <li>Two months are missing and nothing is imputed.</li>
+      <li>The CPI comparison is between a nine-item index and an official all-food index. They agree closely, but they are not the same construct.</li>
+    </ul>
+
+    <h2>The dashboard</h2>
+    <p>The interactive dashboard is a single self-contained HTML file with six tabs. It needs no server and no libraries, it is served by GitHub Pages, and the same file opens locally. The Power BI report reads the marts directly, and the build guide in the repository goes page by page.</p>
+
+  </div>
+
+  <div class="cta-row">
+    <a class="button button--primary" href="https://mustafa-mohamed-data.github.io/egypt-food-prices/">Open the live dashboard</a>
+    <a class="button button--secondary" href="https://github.com/mustafa-mohamed-data/egypt-food-prices">Read the code on GitHub</a>
+    <a class="button button--secondary" href="../index.html#work">All selected work</a>
+  </div>
+
+  <nav class="case-nav" aria-label="More projects">
+    <a href="egypt-data-jobs-market.html">← Previous: Egypt Data Jobs Market</a>
+    <a href="retail-analytics-warehouse.html">Back to: Retail Analytics Warehouse →</a>
+  </nav>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <p>© 2026 Mustafa Muhammed</p>
+    <nav aria-label="Elsewhere">
+      <a href="mailto:ms3387t@gmail.com">Email</a>
+      <a href="https://github.com/mustafa-mohamed-data">GitHub</a>
+      <a href="https://www.linkedin.com/in/mustafa-mohamed-51151b252/">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

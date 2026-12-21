@@ -6,15 +6,18 @@
 <title>Mustafa Muhammed — Junior Data / BI Analyst</title>
 <meta name="description" content="Mustafa Muhammed, Junior Data / BI Analyst in Cairo. SQL Server warehouses, ETL pipelines and Power BI dashboards, with four public data projects.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="site-header">
-  <div class="wrap header-inner">
+  <div class="container site-header__inner">
     <a class="brand" href="#top">Mustafa Muhammed</a>
     <nav class="nav" aria-label="Sections">
-      <a href="#work">Projects</a>
+      <a href="#work">Work</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -23,137 +26,191 @@
 
 <main id="top">
 
-  <section class="hero wrap">
-    <div class="avatar"><img src="assets/avatar.jpg" alt="Mustafa Muhammed"></div>
-    <h1>Mustafa Muhammed</h1>
-    <p class="role">Junior Data / BI Analyst</p>
-    <p class="lede">I build SQL Server warehouses and ETL pipelines, then turn them into Power BI dashboards people actually use.</p>
-    <p class="lede">Four public projects so far: retail analytics, Egyptian food prices, the data job market, and a 90,189-player A/B test.</p>
-    <div class="actions">
-      <a class="btn btn-primary" href="#work">View projects</a>
+  <section class="hero container" aria-labelledby="hero-title">
+    <div class="hero__panel">
+      <div class="hero__content">
+        <img class="hero__avatar" src="assets/avatar.jpg" alt="Mustafa Muhammed" width="400" height="400">
+        <p class="hero__pill">Junior Data / BI Analyst</p>
+        <h1 class="hero__title display" id="hero-title">I build SQL Server warehouses and ETL pipelines, then turn them into Power BI dashboards people actually use.</h1>
+        <p class="hero__proof">Cairo, Egypt. Four public projects: a retail warehouse on 541,910 invoice lines, Egyptian food prices, the data job market, and a 90,189-player A/B test.</p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="#work">View selected work</a>
+          <a class="button button--secondary" href="https://github.com/mustafa-mohamed-data">GitHub</a>
+        </div>
+        <ul class="hero__stats" aria-label="At a glance">
+          <li class="hero__stat">
+            <span class="hero__stat-value">4</span>
+            <span class="hero__stat-label">projects</span>
+          </li>
+          <li class="hero__stat">
+            <span class="hero__stat-value">541,910</span>
+            <span class="hero__stat-label">invoice lines processed</span>
+          </li>
+          <li class="hero__stat">
+            <span class="hero__stat-value">1,664</span>
+            <span class="hero__stat-label">job postings analysed</span>
+          </li>
+          <li class="hero__stat">
+            <span class="hero__stat-value">90,189</span>
+            <span class="hero__stat-label">players in one A/B test</span>
+          </li>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <section class="stats wrap" aria-label="At a glance">
-    <div class="stat">
-      <span class="num">4</span>
-      <span class="label">projects</span>
-    </div>
-    <div class="stat">
-      <span class="num">541,910</span>
-      <span class="label">invoice lines processed</span>
-    </div>
-    <div class="stat">
-      <span class="num">1,664</span>
-      <span class="label">job postings analysed</span>
-    </div>
-    <div class="stat">
-      <span class="num">90,189</span>
-      <span class="label">players in one A/B test</span>
-    </div>
-  </section>
-
-  <section id="work" class="section wrap">
-    <h2>Selected work</h2>
-
-    <div class="cards">
-
-      <article class="card">
-        <a class="card-media" href="https://github.com/mustafa-mohamed-data/retail-analytics-warehouse">
-          <img src="images/retail-analytics-warehouse.png" alt="Executive overview page of the Power BI report built on the retail warehouse" loading="lazy">
-        </a>
-        <div class="card-body">
-          <div class="card-head">
-            <h3><a href="https://github.com/mustafa-mohamed-data/retail-analytics-warehouse">Retail Analytics Warehouse</a></h3>
-            <span class="badge">Public repo</span>
-          </div>
-          <p>A SQL Server warehouse on 541,910 invoice lines from a UK online retailer. Staging to star schema with SCD Type 2 products, incremental loads, and 24 data quality tests that run with the pipeline.</p>
-          <p class="tags">SQL Server · Data warehouse · ETL · 2026</p>
-          <p class="card-link"><a href="https://github.com/mustafa-mohamed-data/retail-analytics-warehouse">View repository</a></p>
-        </div>
-      </article>
-
-      <article class="card">
-        <a class="card-media" href="https://github.com/mustafa-mohamed-data/cookie-cats-ab-test">
-          <img src="images/cookie-cats-ab-test.png" alt="Power curve showing the smallest effect the experiment could detect at 80% power" loading="lazy">
-        </a>
-        <div class="card-body">
-          <div class="card-head">
-            <h3><a href="https://github.com/mustafa-mohamed-data/cookie-cats-ab-test">Cookie Cats A/B Test</a></h3>
-            <span class="badge">Public repo</span>
-          </div>
-          <p>Did moving a game's first gate from level 30 to 40 help retention? On 90,189 players it did not: 7-day retention falls 0.82 points (p = 0.0016), and the power analysis says what the test could detect.</p>
-          <p class="tags">Python · Statistics · A/B testing · 2026</p>
-          <p class="card-link"><a href="https://github.com/mustafa-mohamed-data/cookie-cats-ab-test">View repository</a></p>
-        </div>
-      </article>
-
-      <article class="card">
-        <a class="card-media" href="https://github.com/mustafa-mohamed-data/egypt-data-jobs-market">
-          <img src="images/egypt-data-jobs-market.png" alt="Bar chart of the most requested skills in Egyptian data job postings" loading="lazy">
-        </a>
-        <div class="card-body">
-          <div class="card-head">
-            <h3><a href="https://github.com/mustafa-mohamed-data/egypt-data-jobs-market">Egypt Data Jobs Market</a></h3>
-            <span class="badge">Public repo</span>
-          </div>
-          <p>A Python pipeline that cleans Egyptian data job postings, extracts the skills each one asks for, and measures demand. Across 1,664 postings, Power BI is requested 10.9 points more often than in the global market.</p>
-          <p class="tags">Python · pandas · ETL · Data analysis · 2026</p>
-          <p class="card-link"><a href="https://github.com/mustafa-mohamed-data/egypt-data-jobs-market">View repository</a></p>
-        </div>
-      </article>
-
-      <article class="card">
-        <a class="card-media" href="https://mustafa-mohamed-data.github.io/egypt-food-prices/">
-          <img src="images/egypt-food-prices.png" alt="Interactive dashboard showing the Egyptian food basket index against the official food CPI, 2010 to 2026" loading="lazy">
-        </a>
-        <div class="card-body">
-          <div class="card-head">
-            <h3><a href="https://mustafa-mohamed-data.github.io/egypt-food-prices/">Egypt Food Prices</a></h3>
-            <span class="badge badge-live">Live</span>
-          </div>
-          <p>Sixteen years of Egyptian food prices in SQL Server and Power BI: a basket index chained month by month and checked against the official CPI. The basket is 5.5 times its 2015 level, but in dollars it is still below it.</p>
-          <p class="tags">SQL Server · Power BI · Dashboard · 2026</p>
-          <p class="card-link"><a href="https://mustafa-mohamed-data.github.io/egypt-food-prices/">Open the dashboard</a> <a href="https://github.com/mustafa-mohamed-data/egypt-food-prices">Repository</a></p>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <section id="about" class="section wrap">
-    <h2>About</h2>
-    <p class="about-text">I build the warehouse first and the dashboard second, because a chart is only as good as the table under it. I work in SQL Server and T-SQL for the modelling and loading layer, Power BI and DAX for the reporting layer, and Python for the analysis in between. Every project here runs from a clean clone: one command, and the numbers come out the same. I came to data from teaching, so I care about explaining what the numbers mean, not just producing them.</p>
-    <p class="meta">Cairo, Egypt · Arabic / English</p>
-  </section>
-
-  <section id="skills" class="section wrap">
-    <h2>Skills</h2>
-    <ul class="chips">
-      <li>SQL (SQL Server)</li>
-      <li>Power BI (DAX, Power Query)</li>
-      <li>Excel</li>
-      <li>Python (pandas)</li>
-      <li>Statistics</li>
-      <li>ETL / Data Modeling / Data Quality</li>
+  <section class="tools container" aria-label="Tools I work in">
+    <ul class="tools__row">
+      <li class="tool"><img src="assets/icons/sql-server.svg" alt="" width="20" height="20" loading="lazy"><span>SQL Server</span></li>
+      <li class="tool"><img src="assets/icons/excel.svg" alt="" width="20" height="20" loading="lazy"><span>Excel</span></li>
+      <li class="tool"><img src="assets/icons/power-bi.svg" alt="" width="20" height="20" loading="lazy"><span>Power BI</span></li>
+      <li class="tool"><img src="assets/icons/tableau.svg" alt="" width="20" height="20" loading="lazy"><span>Tableau</span></li>
+      <li class="tool"><img src="assets/icons/python.svg" alt="" width="20" height="20" loading="lazy"><span>Python</span></li>
+      <li class="tool"><img src="assets/icons/pandas.svg" alt="" width="20" height="20" loading="lazy"><span>pandas</span></li>
+      <li class="tool"><img src="assets/icons/matplotlib.svg" alt="" width="20" height="20" loading="lazy"><span>matplotlib</span></li>
+      <li class="tool"><img src="assets/icons/scipy.svg" alt="" width="20" height="20" loading="lazy"><span>scipy</span></li>
+      <li class="tool"><img src="assets/icons/git.svg" alt="" width="20" height="20" loading="lazy"><span>Git</span></li>
+      <li class="tool"><img src="assets/icons/github.svg" alt="" width="20" height="20" loading="lazy"><span>GitHub</span></li>
     </ul>
   </section>
 
-  <section id="contact" class="section wrap">
-    <h2>Contact</h2>
-    <p class="contact-lead">Open to junior data and BI roles, and to freelance work. Email is the fastest way to reach me.</p>
-    <ul class="contact-list">
-      <li><a href="mailto:ms3387t@gmail.com">ms3387t@gmail.com</a></li>
-      <li><a href="https://github.com/mustafa-mohamed-data">github.com/mustafa-mohamed-data</a></li>
-      <li><a href="https://www.linkedin.com/in/mustafa-mohamed-51151b252/">linkedin.com/in/mustafa-mohamed-51151b252</a></li>
-    </ul>
+  <section id="work" class="work container" aria-labelledby="work-title">
+    <h2 class="section-title display" id="work-title">Selected work.</h2>
+
+    <div class="work-grid">
+
+      <article class="card card--featured" style="--card-tint: #eef1f4">
+        <div class="card__media">
+          <img src="images/retail-analytics-warehouse.png" alt="Executive overview page of the Power BI report built on the retail warehouse" loading="eager" width="1600" height="1000">
+        </div>
+        <div class="card__body">
+          <h3 class="card__title">
+            <a class="card__link" href="work/retail-analytics-warehouse.html">Retail Analytics Warehouse</a>
+            <span class="badge"><span class="badge__dot" aria-hidden="true"></span>Public repo</span>
+          </h3>
+          <p class="card__outcome">A SQL Server warehouse on 541,910 invoice lines from a UK online retailer: staging to star schema with SCD Type 2 products, incremental loads, and 24 data quality tests that run with the pipeline.</p>
+          <p class="card__meta">SQL Server · Data warehouse · ETL · 2026</p>
+        </div>
+      </article>
+
+      <article class="card" style="--card-tint: #f9f4fa">
+        <div class="card__media">
+          <img src="images/cookie-cats-ab-test.png" alt="Power curve showing the smallest effect the experiment could detect at 80% power" loading="lazy" width="943" height="585">
+        </div>
+        <div class="card__body">
+          <h3 class="card__title">
+            <a class="card__link" href="work/cookie-cats-ab-test.html">Cookie Cats A/B Test</a>
+            <span class="badge"><span class="badge__dot" aria-hidden="true"></span>Public repo</span>
+          </h3>
+          <p class="card__outcome">Did moving a game's first gate from level 30 to 40 help retention? On 90,189 players it did not: 7-day retention falls 0.82 points (p = 0.0016), and the power analysis says what the test could detect.</p>
+          <p class="card__meta">Python · Statistics · A/B testing · 2026</p>
+        </div>
+      </article>
+
+      <article class="card" style="--card-tint: #f6f1ea">
+        <div class="card__media">
+          <img src="images/egypt-data-jobs-market.png" alt="Bar chart of the most requested skills in Egyptian data job postings" loading="lazy" width="1110" height="765">
+        </div>
+        <div class="card__body">
+          <h3 class="card__title">
+            <a class="card__link" href="work/egypt-data-jobs-market.html">Egypt Data Jobs Market</a>
+            <span class="badge"><span class="badge__dot" aria-hidden="true"></span>Public repo</span>
+          </h3>
+          <p class="card__outcome">A Python pipeline that cleans Egyptian data job postings, extracts the skills each one asks for, and measures demand. Across 1,664 postings, Power BI is requested 10.9 points more often than in the global market.</p>
+          <p class="card__meta">Python · pandas · ETL · 2026</p>
+        </div>
+      </article>
+
+      <article class="card card--wide" style="--card-tint: #edf3ef">
+        <div class="card__media">
+          <img src="images/egypt-food-prices.png" alt="Interactive dashboard showing the Egyptian food basket index against the official food CPI, 2010 to 2026" loading="lazy" width="1400" height="1000">
+        </div>
+        <div class="card__body">
+          <h3 class="card__title">
+            <a class="card__link" href="work/egypt-food-prices.html">Egypt Food Prices</a>
+            <span class="badge badge--live"><span class="badge__dot" aria-hidden="true"></span>Live</span>
+          </h3>
+          <p class="card__outcome">Sixteen years of Egyptian food prices in SQL Server and Power BI: a basket index chained month by month and checked against the official CPI. The basket is 5.5 times its 2015 level, but in dollars it is still below it.</p>
+          <p class="card__meta">SQL Server · Power BI · Dashboard · 2026</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="about" class="about container" aria-labelledby="about-title">
+    <div class="about__panel">
+      <h2 class="about__title display" id="about-title">A chart is only as good as the table under it.</h2>
+      <p class="about__text">I build the warehouse first and the dashboard second, because a chart is only as good as the table under it. I work in SQL Server and T-SQL for the modelling and loading layer, Power BI and DAX for the reporting layer, and Python for the analysis in between. Every project here runs from a clean clone: one command, and the numbers come out the same. I came to data from teaching, so I care about explaining what the numbers mean, not just producing them.</p>
+      <p class="about__meta">Cairo, Egypt · Arabic / English</p>
+    </div>
+  </section>
+
+  <section id="skills" class="skills container" aria-labelledby="skills-title">
+    <h2 class="section-title display" id="skills-title">What I work in.</h2>
+    <div class="skill-grid">
+
+      <div class="skill-group" style="--group-tint: #eef1f4">
+        <p class="label">Data &amp; query</p>
+        <ul class="skill-list">
+          <li><img src="assets/icons/sql-server.svg" alt="" width="16" height="16" loading="lazy">SQL Server</li>
+          <li>T-SQL</li>
+          <li><img src="assets/icons/excel.svg" alt="" width="16" height="16" loading="lazy">Excel</li>
+          <li><img src="assets/icons/power-bi.svg" alt="" width="16" height="16" loading="lazy">Power BI</li>
+          <li>DAX</li>
+          <li>Power Query</li>
+          <li><img src="assets/icons/tableau.svg" alt="" width="16" height="16" loading="lazy">Tableau</li>
+        </ul>
+      </div>
+
+      <div class="skill-group" style="--group-tint: #f9f4fa">
+        <p class="label">Programming &amp; analysis</p>
+        <ul class="skill-list">
+          <li><img src="assets/icons/python.svg" alt="" width="16" height="16" loading="lazy">Python</li>
+          <li><img src="assets/icons/pandas.svg" alt="" width="16" height="16" loading="lazy">pandas</li>
+          <li><img src="assets/icons/matplotlib.svg" alt="" width="16" height="16" loading="lazy">matplotlib</li>
+          <li><img src="assets/icons/scipy.svg" alt="" width="16" height="16" loading="lazy">scipy</li>
+          <li>Statistics</li>
+          <li>A/B testing</li>
+        </ul>
+      </div>
+
+      <div class="skill-group" style="--group-tint: #edf3ef">
+        <p class="label">Engineering &amp; delivery</p>
+        <ul class="skill-list">
+          <li><img src="assets/icons/git.svg" alt="" width="16" height="16" loading="lazy">Git</li>
+          <li><img src="assets/icons/github.svg" alt="" width="16" height="16" loading="lazy">GitHub</li>
+          <li>ETL</li>
+          <li>Data modelling</li>
+          <li>Data quality</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="contact" class="contact container" aria-labelledby="contact-title">
+    <div class="contact__panel">
+      <h2 class="contact__title display" id="contact-title">Have a role that needs a data person?</h2>
+      <p class="contact__lead">Open to junior data and BI roles, and to freelance work. Email is the fastest way to reach me.</p>
+      <div class="contact__actions">
+        <a class="button button--primary" href="mailto:ms3387t@gmail.com">ms3387t@gmail.com</a>
+        <a class="button button--secondary" href="https://github.com/mustafa-mohamed-data">GitHub</a>
+        <a class="button button--secondary" href="https://www.linkedin.com/in/mustafa-mohamed-51151b252/">LinkedIn</a>
+      </div>
+    </div>
   </section>
 
 </main>
 
 <footer class="site-footer">
-  <div class="wrap">
+  <div class="container site-footer__inner">
     <p>© 2026 Mustafa Muhammed</p>
+    <nav aria-label="Elsewhere">
+      <a href="mailto:ms3387t@gmail.com">Email</a>
+      <a href="https://github.com/mustafa-mohamed-data">GitHub</a>
+      <a href="https://www.linkedin.com/in/mustafa-mohamed-51151b252/">LinkedIn</a>
+    </nav>
   </div>
 </footer>
 
